@@ -12,7 +12,7 @@ def part_1() -> int:
             else:
                 elves.append(elf)
                 elf = []
-        return sum(max(elves, key=lambda e: sum(e)))
+        return sum(max(elves, key=len))
 
 
 def part_2() -> int:

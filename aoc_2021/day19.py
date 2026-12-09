@@ -1,5 +1,6 @@
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
+from decimal import Decimal
 from itertools import combinations
 from pathlib import Path
 
@@ -26,16 +27,20 @@ def parse_scanners() -> Scanners:
     return scanners
 
 
-def distance(a: Vector, b: Vector) -> float:
+def distance(a: Vector, b: Vector) -> Decimal:
     x1, y1, z1 = a
     x2, y2, z2 = b
-    return ((x2 - x1) ** 2 + (y2 - y1) ** 2 + (z2 - z1) ** 2) ** 0.5
+    x = x2 - x1
+    y = y2 - y1
+    z = z2 - z1
+    s = x**2 + y**2 + z**2
+    return Decimal(s**0.5)
 
 
-def manhattan_distance(a: Vector, b: Vector) -> float:
+def manhattan_distance(a: Vector, b: Vector) -> Decimal:
     x1, y1, z1 = a
     x2, y2, z2 = b
-    return abs(x1 - x2) + abs(y1 - y2) + abs(z1 - z2)
+    return Decimal(abs(x1 - x2) + abs(y1 - y2) + abs(z1 - z2))
 
 
 def roll(v: Vector) -> Vector:
@@ -60,7 +65,7 @@ def generate_rotations(v: Vector) -> Iterator[Vector]:
 def find_everything() -> tuple[set[Vector], set[Vector]]:
     scanners = parse_scanners()
 
-    distances = dict[int, dict[float, Pair]]()
+    distances = dict[int, dict[Decimal, Pair]]()
 
     base_beacons = scanners[0]
     known_scanners = {0}
@@ -107,9 +112,9 @@ def find_everything() -> tuple[set[Vector], set[Vector]]:
 
 
 def match_to_known_beacons(
-    beacons: list[Vector], distances: Iterable[dict[float, Pair]]
-) -> None | dict[Vector, Vector]:
-    current_distances = dict[float, Pair]()
+    beacons: list[Vector], distances: Iterable[dict[Decimal, Pair]]
+) -> dict[Vector, Vector] | None:
+    current_distances = dict[Decimal, Pair]()
     for a, b in combinations(beacons, 2):
         current_distances[distance(a, b)] = a, b
     for o_distances in distances:

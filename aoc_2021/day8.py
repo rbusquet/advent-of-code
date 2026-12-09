@@ -49,9 +49,7 @@ def part_2() -> int:
 
             decoder = defaultdict[str, list[str]](list)
 
-            sorted_patterns = sorted(
-                map(set[str], patterns.split()), key=lambda p: len(p)
-            )
+            sorted_patterns = sorted(map(set[str], patterns.split()), key=len)
 
             patterns_by_length = defaultdict[int, set[str]](set)
 

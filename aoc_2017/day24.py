@@ -4,7 +4,7 @@ from pathlib import Path
 input = Path(__file__).parent / "input.txt"
 
 
-def strength(bridge: tuple[tuple[int, int], ...]):
+def strength(bridge: tuple[tuple[int, int], ...]) -> int:
     return sum(a + b for a, b in bridge)
 
 

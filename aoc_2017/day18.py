@@ -2,6 +2,7 @@ from collections import defaultdict, deque
 from collections.abc import Generator, Iterator
 from itertools import takewhile
 from pathlib import Path
+from typing import override
 
 from more_itertools import last
 
@@ -20,6 +21,7 @@ class Computer(defaultdict[str, int]):
         self.queue = deque[int]()
         self.gen = self.run(*program)
 
+    @override
     def __getitem__(self, address: str) -> int:
         if address.isalpha():
             return self[address]
@@ -31,8 +33,6 @@ class Computer(defaultdict[str, int]):
             if pointer >= len(program):
                 return
             op, *args = program[pointer].split()
-            if args[0] == "b":
-                pass
             if op == "snd":
                 sound = self.get(args[0])
                 # print(f"{self.id} sounding {sound}")
@@ -48,16 +48,13 @@ class Computer(defaultdict[str, int]):
                 self[args[0]] %= self[args[1]]
             if op == "rcv":
                 received = yield None
-                if received is not None:
-                    # print(f"{self.id} receives {received}")
-                    self[args[0]] = received
-                else:
-                    continue
+                self[args[0]] = received
             if op == "jgz" and self[args[0]] > 0:
                 pointer += self[args[1]]
                 continue
             pointer += 1
 
+    @override
     def __str__(self) -> str:
         result = [f"ID: {self.id}"]
         for a, b in sorted(self.items()):
@@ -73,7 +70,7 @@ class Computer(defaultdict[str, int]):
                 if next_sound is not None:
                     out.append(next_sound)
         except StopIteration:
-            out = []
+            pass
 
         for o in out:
             if o is not None:

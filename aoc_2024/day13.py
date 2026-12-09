@@ -4,6 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from pathlib import Path
+from typing import TypeGuard
 
 import numpy as np
 
@@ -129,8 +130,8 @@ class Arcade:
         return None
 
 
-def almost_integer(a: np.float64) -> bool:
-    return np.isclose(np.rint(a) - a, 0, atol=0.01)
+def almost_integer(a: np.float64) -> TypeGuard[int]:
+    return bool(np.isclose(np.rint(a) - a, 0, atol=0.01))
 
 
 def read_prize(X, Y, offset=0):
@@ -147,7 +148,9 @@ def part_1() -> int:
         action_b = b.split(":")[1]
         prize_position = eval(f"read_prize({prize.split(':')[1]})")
         arcades.append(Arcade(action_a, action_b, prize_position))
-    return sum(cost for arcade in arcades if (cost := arcade.calculate_cost_fast()))
+    return sum(
+        cost for arcade in arcades if (cost := arcade.calculate_cost_fast() or 0)
+    )
 
 
 def part_2() -> int:
@@ -163,7 +166,9 @@ def part_2() -> int:
         )
         arcades.append(Arcade(action_a, action_b, prize_position))
 
-    return sum(cost for arcade in arcades if (cost := arcade.calculate_cost_fast()))
+    return sum(
+        cost for arcade in arcades if (cost := arcade.calculate_cost_fast() or 0)
+    )
 
 
 print(part_1())

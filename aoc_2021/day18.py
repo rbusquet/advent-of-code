@@ -109,8 +109,7 @@ def part_2() -> int:
     magnitudes = []
 
     for x, y in combinations(numbers, 2):
-        magnitudes.append(magnitude(add(x, y)))
-        magnitudes.append(magnitude(add(y, x)))
+        magnitudes.extend((magnitude(add(x, y)), magnitude(add(y, x))))
     return max(magnitudes)
 
 

@@ -2,6 +2,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
+from typing import override
 
 input = Path(__file__).parent / "input.txt"
 
@@ -15,6 +16,7 @@ class Vector:
     def __abs__(self) -> int:
         return abs(self.x) + abs(self.y) + abs(self.z)
 
+    @override
     def __repr__(self) -> str:
         return f"<{self.x},{self.y},{self.z}> ({abs(self)})"
 

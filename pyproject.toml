@@ -12,11 +12,12 @@ dependencies = [
     "types-requests>=2.33.0.20260518",
 ]
 
+
 [tool.ty.rules]
 all = "error"
 
 [tool.ruff.lint]
-extend-select = ['T10', 'E', 'W', 'DJ', 'I', 'UP']
+extend-select = ['T10', 'E', 'W', 'DJ', 'I', 'UP', 'E501']
 preview = true
 
 [dependency-groups]

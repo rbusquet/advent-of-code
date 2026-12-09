@@ -8,7 +8,7 @@ from collections import deque
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from math import lcm
-from typing import TextIO
+from typing import TextIO, override
 
 
 @dataclass
@@ -43,6 +43,7 @@ class Event:
     receiver: Module
     sub_circuit: Module | None = None
 
+    @override
     def __repr__(self) -> str:
         # return f"Event({self.pulse.name}, {self.sender.name}, {self.receiver.name})"
         return f"{self.sender.name} -{self.pulse.name}-> {self.receiver.name}"
@@ -63,6 +64,7 @@ class FlipFlop(Module):
     def off(self) -> bool:
         return self.state == Pulse.LOW
 
+    @override
     def process(self, event: Event, bus: Bus) -> None:
         if event.pulse == Pulse.HIGH:
             return
@@ -70,9 +72,11 @@ class FlipFlop(Module):
         for output in self.outputs:
             bus.append(Event(self.state, self, output))
 
+    @override
     def __repr__(self) -> str:
         return f'FlipFlop("{self.name}", {self.state})'
 
+    @override
     def __hash__(self) -> int:
         return hash((self.name, self.state))
 
@@ -87,32 +91,38 @@ class Conjunction(Module):
             return Pulse.LOW
         return Pulse.HIGH
 
+    @override
     def process(self, event: Event, bus: Bus) -> None:
         self.memory[event.sender.name] = event.pulse
         for output in self.outputs:
             bus.append(Event(self.state, self, output))
 
+    @override
     def __repr__(self) -> str:
         return f'Conjunction("{self.name}", {self.state})'
 
+    @override
     def __hash__(self) -> int:
         return hash((self.name, *sorted(self.memory.items())))
 
 
 @dataclass
 class Broadcaster(Module):
+    @override
     def process(self, event: Event, bus: Bus) -> None:
         for output in self.outputs:
             if event.sub_circuit and output != event.sub_circuit:
                 continue
             bus.append(Event(event.pulse, self, output))
 
+    @override
     def __repr__(self) -> str:
         return "Broadcaster()"
 
 
 @dataclass
 class Button(Module):
+    @override
     def process(self, event: Event, bus: Bus) -> None: ...
 
     def press(self, circuit: Module | None = None) -> list[Event]:

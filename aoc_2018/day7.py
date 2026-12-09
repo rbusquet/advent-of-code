@@ -41,7 +41,7 @@ BASE_SECONDS = 60
 TOTAL_WORKES = 5
 time_to_complete = {step: BASE_SECONDS + i + 1 for i, step in enumerate(steps)}
 
-workers = set[tuple]()
+workers = set[tuple[str, int]]()
 
 requirements = defaultdict(list)
 for step in instructions:

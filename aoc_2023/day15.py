@@ -2,7 +2,7 @@ import argparse
 import sys
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import TextIO
+from typing import TextIO, override
 
 
 @dataclass
@@ -49,6 +49,7 @@ class Box:
     def empty(self) -> bool:
         return len(self._data) == 0 or all(t == self.EMPTY for t in self._data)
 
+    @override
     def __str__(self):
         data = [f"[{t[0]} {t[1]}]" for t in self._data if t != self.EMPTY]
         return " ".join(data)

@@ -26,7 +26,7 @@ def part_1(file: TextIO) -> int:
     for line in strip_lines(file):
         numbers = deque(map(int, line.split()))
 
-        stack = [numbers]
+        stack: list[deque[int]] = [numbers]
 
         while set(stack[-1]) != {0}:
             numbers = stack[-1]
@@ -48,12 +48,12 @@ def part_1(file: TextIO) -> int:
 def part_2(file: TextIO) -> int:
     file.seek(0)
 
-    total = 0
+    total: int = 0
 
     for line in strip_lines(file):
         numbers = deque(map(int, line.split()))
 
-        stack = [numbers]
+        stack: list[deque[int]] = [numbers]
 
         while set(stack[-1]) != {0}:
             numbers = stack[-1]

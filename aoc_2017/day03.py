@@ -47,12 +47,12 @@ class Direction(enum.Enum):
 
 
 def part_2() -> int:
-    grid = {(0, 0): 1}
+    grid: dict[tuple[int, int], int] = {(0, 0): 1}
     goal = int(input.read_text())
 
     x = y = 0
     direction = Direction.RIGHT
-    value = -1
+    value: int = -1
     for step in count():
         x += direction.value[0]
         y += direction.value[1]

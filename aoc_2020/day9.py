@@ -31,7 +31,7 @@ for number in message:
 print("--- part 1 ---")
 print(invalid)
 
-assert invalid
+assert invalid is not None
 
 print("--- part 2 ---")
 index = 0

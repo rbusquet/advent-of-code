@@ -3,7 +3,6 @@ from collections.abc import Iterator
 from functools import cache
 from itertools import cycle, product
 from pathlib import Path
-from typing import cast
 
 from more_itertools import chunked
 
@@ -37,7 +36,7 @@ def part_1() -> int:
     return loser * dice_rolls
 
 
-ALL_ROLLS = Counter(cast(list[int], map(sum, product([1, 2, 3], repeat=3))))
+ALL_ROLLS = Counter(map(sum, product([1, 2, 3], repeat=3)))
 
 
 @cache

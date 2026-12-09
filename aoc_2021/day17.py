@@ -6,12 +6,12 @@ from collections import defaultdict
 from itertools import count
 from pathlib import Path
 
+REGEX = re.compile(r"[-\d]+")
+
 
 def parse_input() -> tuple[int, int, int, int]:
     with open(Path(__file__).parent / "input.txt") as file:
-        min_x, max_x, min_y, max_y = map(
-            int, re.compile(r"[-\d]+").findall(file.readline())
-        )
+        min_x, max_x, min_y, max_y = map(int, REGEX.findall(file.readline()))
     return min_x, max_x, min_y, max_y
 
 
@@ -78,13 +78,11 @@ def part_2() -> int:
     for ystep, vys in initial_y_speeds_by_steps.items():
         vxs_hovering_at_step = initial_x_speeds_by_steps[ystep]
         for vx in vxs_hovering_at_step:
-            for vy in vys:
-                all_velocities.add((vx, vy))
+            all_velocities.update((vx, vy) for vy in vys)
         for hover_steps, velocities in hover_speeds.items():
             if hover_steps < ystep:
                 for vx in velocities:
-                    for vy in vys:
-                        all_velocities.add((vx, vy))
+                    all_velocities.update((vx, vy) for vy in vys)
     return len(all_velocities)
 
 

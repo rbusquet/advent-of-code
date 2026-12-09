@@ -1,6 +1,6 @@
 from os import environ
 
-NARRATE = environ.get("NARRATE")
+NARRATE: bool = environ.get("NARRATE") == "1"
 
 
 def print_wrapper(string):

@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from typing import override
 
 with open("input13.txt") as f:
     MAP = [list(x.strip("\n")) for x in f]
@@ -78,6 +79,7 @@ class Cart:
     def position(self) -> tuple[int, int]:
         return self.x, self.y
 
+    @override
     def __repr__(self) -> str:
         return f"Cart {self.direction} at {self.x}x{self.y}"
 

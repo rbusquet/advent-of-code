@@ -1,9 +1,10 @@
 import curses
 import enum
 from abc import ABC, abstractmethod
+from collections import UserDict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import ClassVar
+from typing import override
 
 input = Path(__file__).parent / "input.txt"
 
@@ -18,7 +19,7 @@ class Direction(enum.StrEnum):
 Position = tuple[int, int]
 
 
-class Universe(dict[Position, "Movable"]):
+class Universe(UserDict[Position, "Movable"]):
     def print(self):
         maxx, maxy = max(self)
         for x in range(maxx + 1):
@@ -56,11 +57,6 @@ class Movable(ABC):
     x: int
     y: int
     universe: Universe = field(repr=False)
-
-    label: ClassVar[str]
-
-    def __str__(self) -> str:
-        return self.label
 
     def __post_init__(self):
         self.universe[self.position] = self
@@ -109,19 +105,25 @@ class Movable(ABC):
     def gps(self) -> int:
         return 100 * self.x + self.y
 
+    @property
+    def label(self) -> str:
+        return "?"
+
 
 @dataclass
 class Wall(Movable):
-    label = "#"
+    label: str = "#"
 
+    @override
     def move(self, direction: Direction, moved: list["Movable"]) -> bool:
         return False
 
 
 @dataclass
 class WideWall(Wall):
-    label = "##"
+    label: str = "##"
 
+    @override
     def is_over(self, position: Position) -> bool:
         ys = (position[1], position[1] - 1)
         return self.x == position[0] and self.y in ys
@@ -133,8 +135,9 @@ class WideWall(Wall):
 
 @dataclass
 class Box(Movable):
-    label = "O"
+    label: str = "O"
 
+    @override
     def move(self, direction: Direction, moved: list[Movable]) -> bool:
         position = self.next_position(direction)
         obstacle = self.universe.get(position)
@@ -148,12 +151,13 @@ class Box(Movable):
 
 
 class WideBox(Movable):
-    label = "[]"
+    label: str = "[]"
 
     def __post_init__(self):
         self.universe[self.position] = self
         self.universe[self.x, self.y + 1] = self
 
+    @override
     def update_position(self, position: Position) -> None:
         self.universe.pop(self.position)
         self.universe.pop((self.x, self.y + 1))
@@ -172,6 +176,7 @@ class WideBox(Movable):
             case Direction.DOWN:
                 return (self.x + 1, self.y), (self.x + 1, self.y + 1)
 
+    @override
     def move(self, direction: Direction, moved: list[Movable]) -> bool:
         positions = self.next_position_range(direction)
 
@@ -193,6 +198,7 @@ class WideBox(Movable):
         moved.append(self)
         return True
 
+    @override
     def is_over(self, position: Position) -> bool:
         ys = (position[1], position[1] - 1)
         return self.x == position[0] and self.y in ys
@@ -200,8 +206,9 @@ class WideBox(Movable):
 
 @dataclass
 class Robot(Movable):
-    label = "@"
+    label: str = "@"
 
+    @override
     def move(self, direction: Direction, moved: list[Movable]) -> bool:
         position = self.next_position(direction)
         obstacle = self.universe.get(position)

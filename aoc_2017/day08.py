@@ -1,6 +1,7 @@
 import operator
 from collections import defaultdict
 from pathlib import Path
+from typing import override
 
 input = Path(__file__).parent / "input.txt"
 
@@ -33,6 +34,7 @@ class Memory(defaultdict[str, int]):
         super().__init__(int)
         self.max_value = 0
 
+    @override
     def __setitem__(self, key: str, value: int) -> None:
         self.max_value = max(self.max_value, value)
         return super().__setitem__(key, value)

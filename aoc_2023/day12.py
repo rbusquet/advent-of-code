@@ -19,7 +19,7 @@ def strip_lines(file: TextIO) -> Iterator[str]:
 
 
 @cache
-def possible_arrangements(row, *checksum):
+def possible_arrangements(row: str, *checksum: int) -> int:
     # print("miss")
     if not checksum:
         # do not allow new #
@@ -31,7 +31,7 @@ def possible_arrangements(row, *checksum):
         # exhausted the row
         return 0
 
-    def damaged():
+    def damaged() -> int:
         consider = row[: checksum[0]].replace("?", "#")
         remaining = row[checksum[0] :]
         if consider != "#" * checksum[0]:
@@ -48,12 +48,12 @@ def possible_arrangements(row, *checksum):
         # print(f"calling with springs={remaining[1:]} checksum={checksum[1:]}")
         return possible_arrangements(remaining[1:], *checksum[1:])
 
-    def operational():
+    def operational() -> int:
         # possible_arrangements('.###...', [3]) == possible_arrangements('###...', [3])
         # print(f"calling with springs={row[1:]} checksum={checksum}")
         return possible_arrangements(row[1:], *checksum)
 
-    arrangements = 0
+    arrangements: int = 0
 
     match row[0]:
         case ".":
@@ -69,7 +69,7 @@ def possible_arrangements(row, *checksum):
 def part_1(file: TextIO) -> int:
     file.seek(0)
 
-    total = 0
+    total: int = 0
 
     for line in strip_lines(file):
         springs, checksum_str = line.split(" ")
@@ -83,7 +83,7 @@ def part_1(file: TextIO) -> int:
 def part_2(file: TextIO) -> int:
     file.seek(0)
 
-    total = 0
+    total: int = 0
 
     for line in strip_lines(file):
         springs, checksum_str = line.split(" ")

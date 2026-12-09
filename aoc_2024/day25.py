@@ -1,22 +1,20 @@
+from collections import UserList
 from pathlib import Path
 
 input = Path(__file__).parent / "input.txt"
 
 
-class Key(list[int]):
+class Key(UserList[int]):
     def __init__(self) -> None:
         super().__init__([0, 0, 0, 0, 0])
 
 
-class Lock(list[int]):
+class Lock(UserList[int]):
     def __init__(self) -> None:
         super().__init__([0, 0, 0, 0, 0])
 
     def fits(self, key: Key) -> bool:
-        for i, pin in enumerate(self):
-            if key[i] + pin > 5:
-                return False
-        return True
+        return all(key[i] + pin <= 5 for i, pin in enumerate(self))
 
 
 def part_1() -> int:

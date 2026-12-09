@@ -23,8 +23,8 @@ class Queue[T]:
     """
 
     def __init__(self) -> None:
-        self.pq = list[Entry]()  # list of entries arranged in a heap
-        self.entry_finder = dict[T, Entry]()  # mapping of items to entries
+        self.pq = list[Entry[T]]()  # list of entries arranged in a heap
+        self.entry_finder = dict[T, Entry[T]]()  # mapping of items to entries
         self.counter = itertools.count()  # unique sequence count
 
     def add_item(self, item: T, priority: int = 0) -> None:

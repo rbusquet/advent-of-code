@@ -3,6 +3,7 @@ import sys
 from collections import defaultdict, deque
 from collections.abc import Iterator
 from pathlib import Path
+from typing import override
 
 input = Path(__file__).parent / "input.txt"
 
@@ -24,6 +25,7 @@ class Direction(enum.Enum):
             Direction.W: Direction.E,
         }[self]
 
+    @override
     def __str__(self) -> str:
         return {
             Direction.N: "^",

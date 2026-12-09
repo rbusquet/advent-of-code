@@ -88,7 +88,7 @@ def find_min_presses_joltage(targets: list[int], buttons: list[list[int]]) -> in
     integrality = np.ones(num_buttons, dtype=np.int32)  # all integers
 
     result = milp(c, constraints=constraints, bounds=bounds, integrality=integrality)
-    if result.success and result.fun is not None:
+    if result.success:
         return round(result.fun)
     return -1
 

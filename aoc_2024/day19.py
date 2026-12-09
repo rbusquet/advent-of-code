@@ -11,7 +11,7 @@ def part_1() -> int:
     designs = lines[2:]
 
     @cache
-    def count_valid_designs(design: str):
+    def count_valid_designs(design: str) -> bool:
         if design == "":
             return True
         for pattern in patterns:
@@ -21,7 +21,7 @@ def part_1() -> int:
                 return True
         return False
 
-    count = 0
+    count: int = 0
     for design in designs:
         count += count_valid_designs(design)
     return count
@@ -34,7 +34,7 @@ def part_2() -> int:
     designs = lines[2:]
 
     @cache
-    def count_valid_designs(design: str):
+    def count_valid_designs(design: str) -> int:
         if design == "":
             return 1
         count = 0

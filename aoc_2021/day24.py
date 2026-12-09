@@ -25,11 +25,11 @@ class ALUDecompiler(defaultdict[Var, str]):
     def run(self, program: tp.Iterable[str]) -> None:
         for instruction in program:
             match instruction.split():
-                case [inst, a]:
+                case [inst, "w" | "x" | "y" | "z" as a]:
                     self.__instructions[inst](self, a)
-                case [inst, a, "w" | "x" | "y" | "z" as b]:
+                case [inst, "w" | "x" | "y" | "z" as a, "w" | "x" | "y" | "z" as b]:
                     self.__instructions[inst](self, a, b)
-                case [inst, a, b]:
+                case [inst, "w" | "x" | "y" | "z" as a, str() as b]:
                     self.__instructions[inst](self, a, int(b))
 
     def register_function(self) -> None:

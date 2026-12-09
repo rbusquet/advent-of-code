@@ -7,7 +7,7 @@ from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cached_property, total_ordering
-from typing import TextIO
+from typing import TextIO, override
 
 
 @dataclass
@@ -35,6 +35,7 @@ class Hand:
         self.bid = bid
         self.counter = Counter(cards)
 
+    @override
     def __repr__(self) -> str:
         return f"{self.cards!r}: {self.type.name}"
 
@@ -66,6 +67,7 @@ class Hand:
             self.CARDS.index(card) * 13**i for i, card in enumerate(self.cards[::-1])
         )
 
+    @override
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Hand):
             return NotImplemented
@@ -81,6 +83,7 @@ class JokerHand(Hand):
     # cspell:words J23456789TQKA
     CARDS = "J23456789TQKA"
 
+    @override
     @cached_property
     def type(self) -> HandType:
         if "J" not in self.counter:

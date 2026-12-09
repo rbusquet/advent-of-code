@@ -3,7 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import ClassVar, override
 
 
 def read_file() -> Iterator[str]:
@@ -21,6 +21,7 @@ class Instruction(ABC):
 
 
 class Acc(Instruction):
+    @override
     def run(self, computer: Computer, *args: int) -> None:
         increment = args[0]
         computer.acc += increment
@@ -28,19 +29,21 @@ class Acc(Instruction):
 
 
 class Jmp(Instruction):
+    @override
     def run(self, computer: Computer, *args: int) -> None:
         increment = args[0]
         computer.pointer += increment
 
 
 class Noop(Instruction):
+    @override
     def run(self, computer: Computer, *args: int) -> None:
         computer.pointer += 1
 
 
 @dataclass
 class Computer:
-    program: list
+    program: list[tuple[str, str]]
     acc: int = 0
     pointer: int = 0
     instructions: ClassVar[dict[str, Instruction]] = {}
@@ -51,7 +54,7 @@ class Computer:
             visited_addresses.append(self.pointer)
             instruction, arg = self.program[self.pointer]
             # print(f'{instruction} {arg}')
-            self.instructions[instruction].run(computer, int(arg))
+            self.instructions[instruction].run(self, int(arg))
         return visited_addresses
 
     @classmethod
@@ -98,6 +101,6 @@ while True:
     if computer.pointer > len(program):
         print(computer.acc)
         break
-    if changed_address and changed_instruction:
+    if changed_address is not None and changed_instruction is not None:
         changed_addresses.add(changed_address)
         program[changed_address] = changed_instruction

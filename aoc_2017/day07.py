@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, UserDict
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -26,7 +26,7 @@ class Program:
         return len(sub_tree_weights) == 1
 
 
-class Programs(dict[str, Program]):
+class Programs(UserDict[str, Program]):
     def get_or_create(self, name: str, weight: int = 0) -> Program:
         if name in self:
             if weight:

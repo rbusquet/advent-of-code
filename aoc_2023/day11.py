@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import argparse
 import re
 import sys
@@ -23,7 +21,7 @@ def manhattan_distance(x1: int, y1: int, x2: int, y2: int) -> int:
     return abs(x2 - x1) + abs(y2 - y1)
 
 
-def solve(file, expansion_rate):
+def solve(file: TextIO, expansion_rate: int) -> int:
     file.seek(0)
     galaxy_map = []
     for y, line in enumerate(strip_lines(file)):

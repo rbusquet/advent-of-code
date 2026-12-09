@@ -49,9 +49,9 @@ def part_1_and_2() -> tuple[int, int]:
             group = Group(parent=parent)
             queue.append(parent)
             queue.append(group)
-        elif not parent.garbage and ch == "}":
+        elif ch == "}":
             groups.append(parent)
-        elif not parent.garbage and ch == "<":
+        elif ch == "<":
             garbage = Group(parent=parent, garbage=True)
             queue.append(parent)
             queue.append(garbage)

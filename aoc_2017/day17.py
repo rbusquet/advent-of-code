@@ -13,7 +13,7 @@ def part_1() -> int:
         buffer = buffer[: next_position + 1] + [i] + buffer[next_position + 1 :]
         current_position = next_position + 1
         print(current_position, len(buffer))
-    return buffer[(current_position + 1) % len(buffer)]
+    return int(buffer[(current_position + 1) % len(buffer)])
 
 
 def part_2() -> int:

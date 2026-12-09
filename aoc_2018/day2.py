@@ -12,9 +12,9 @@ def part_1() -> None:
     for item in data:
         counter = Counter(item.strip())
         rev = {v: k for (k, v) in counter.items()}
-        if rev.get(2):
+        if rev.get(2) is not None:
             count2 += 1
-        if rev.get(3):
+        if rev.get(3) is not None:
             count3 += 1
     print(f"Checksum: {count2 * count3}")
 

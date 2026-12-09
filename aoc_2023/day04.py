@@ -1,6 +1,7 @@
 import argparse
 import sys
 from collections import defaultdict
+from collections.abc import Generator
 from dataclasses import dataclass
 from typing import TextIO
 
@@ -10,7 +11,9 @@ class Arguments:
     file: TextIO = sys.stdin
 
 
-def process_file(file: TextIO):
+def process_file(
+    file: TextIO,
+) -> Generator[tuple[str, list[str], list[str]]]:
     file.seek(0)
     for line in file:
         card, numbers = line.split(":")
@@ -19,13 +22,13 @@ def process_file(file: TextIO):
 
 
 def part_1(file: TextIO) -> int:
-    total = 0
+    total: int = 0
     for card, winning_numbers, scratch_numbers in process_file(file):
         common_numbers = set(winning_numbers) & set(scratch_numbers)
         if not common_numbers:
             continue
         # 1 point for the first common number, any additional doubles the points
-        total += 2 ** (len(common_numbers) - 1)
+        total += int(2 ** (len(common_numbers) - 1))
     return total
 
 

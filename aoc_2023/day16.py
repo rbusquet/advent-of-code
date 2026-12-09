@@ -46,7 +46,7 @@ class LitTile:
     direction: Direction
 
     def beam(self, tile: str, size: int) -> Iterator["LitTile"]:
-        if tile in ".":
+        if tile == ".":
             x, y = self.x + self.direction.x, self.y + self.direction.y
             if 0 <= x < size and 0 <= y < size:
                 yield LitTile(x, y, self.direction)

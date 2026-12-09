@@ -17,7 +17,13 @@ def parse(equation: str) -> tuple[int, tuple[int, ...]]:
 
 def processor_part_1(it: Iterator[str], a: int, b: int) -> int:
     op = next(it)
-    return eval(f"{a}{op}{b}")
+    match op:
+        case "*":
+            return a * b
+        case "+":
+            return a + b
+        case _:
+            raise ValueError(f"Unknown operator: {op}")
 
 
 def part_1() -> int:

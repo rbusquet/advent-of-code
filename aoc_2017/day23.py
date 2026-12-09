@@ -3,6 +3,7 @@ from collections import defaultdict, deque
 from collections.abc import Generator, Iterator
 from itertools import takewhile
 from pathlib import Path
+from typing import override
 
 input = Path(__file__).parent / "input.txt"
 
@@ -30,8 +31,6 @@ class Computer(defaultdict[str, int]):
             op, *args = program[pointer].split()
             self.op_counter[op] += 1
             print(self)
-            if args[0] == "b":
-                pass
             if op == "snd":
                 sound = self.get_value(args[0])
                 # print(f"{self.id} sounding {sound}")
@@ -48,11 +47,7 @@ class Computer(defaultdict[str, int]):
                 self[args[0]] %= self.get_value(args[1])
             if op == "rcv":
                 received = yield
-                if received is not None:
-                    # print(f"{self.id} receives {received}")
-                    self[args[0]] = received
-                else:
-                    continue
+                self[args[0]] = received
             if op in "jgz" and self.get_value(args[0]) > 0:
                 pointer += self.get_value(args[1])
                 continue
@@ -61,6 +56,7 @@ class Computer(defaultdict[str, int]):
                 continue
             pointer += 1
 
+    @override
     def __str__(self) -> str:
         result = [f"ID: {self.id}"]
         for a, b in sorted(self.items()):
@@ -71,12 +67,12 @@ class Computer(defaultdict[str, int]):
         out = list[int]()
         try:
             out = list(takewhile(lambda a: a is not None, self.gen))
-            if input:
+            if input is not None and input:
                 next_sound = self.gen.send(input.popleft())
                 if next_sound is not None:
                     out.append(next_sound)
         except StopIteration:
-            out = []
+            pass
 
         for o in out:
             if o is not None:
@@ -121,7 +117,7 @@ def decompiled_program(a: int):
     return h
 
 
-def optimized_program():
+def optimized_program() -> int:
     b = 106500
     c = 123500
 
@@ -129,10 +125,7 @@ def optimized_program():
     def is_prime(n):
         if n < 2:
             return False
-        for i in range(2, int(math.sqrt(n)) + 1):
-            if n % i == 0:
-                return False
-        return True
+        return all(n % i != 0 for i in range(2, int(math.sqrt(n)) + 1))
 
     non_prime_count = 0
     for current_value in range(b, c + 1, 17):

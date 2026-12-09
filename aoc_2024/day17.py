@@ -120,7 +120,7 @@ def part_2() -> int:
 
     program = list(map(int, information[4].split()[-1].split(",")))
 
-    def solve(a, index) -> int | None:
+    def solve(a: int, index: int) -> int | None:
         print(oct(a), "->", a)
         if index == -1:
             return a
@@ -130,7 +130,7 @@ def part_2() -> int:
             try:
                 if output[index] == program[index]:
                     result = solve(test_a, index - 1)
-                    if result:
+                    if result is not None:
                         return result
             except IndexError:
                 pass

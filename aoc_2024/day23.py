@@ -11,19 +11,19 @@ def find_maximal_cliques(
     current_clique: set[str],
     candidates: set[str],
     excluded: set[str],
-    n: Callable[[str], set[str]],
+    get_neighbors: Callable[[str], set[str]],
 ) -> Iterator[frozenset[str]]:
     if not candidates and not excluded:
         yield frozenset(current_clique)
         return
     pivot = first(candidates, None)
-    neighbors = n(pivot) if pivot else set()
+    neighbors = get_neighbors(pivot) if pivot is not None else set()
     for vertex in candidates - neighbors:
         yield from find_maximal_cliques(
             current_clique | {vertex},
-            candidates & n(vertex),
-            excluded & n(vertex),
-            n,
+            candidates & get_neighbors(vertex),
+            excluded & get_neighbors(vertex),
+            get_neighbors,
         )
         candidates.remove(vertex)
         excluded.add(vertex)
@@ -37,7 +37,7 @@ def part_1() -> int:
             matrix[a].append(b)
             matrix[b].append(a)
 
-    seen = set[frozenset]()
+    seen = set[frozenset[str]]()
     count = 0
     for c1 in matrix:
         if not c1.startswith("t"):
@@ -66,7 +66,7 @@ def part_2() -> str:
 
     largest = max(
         find_maximal_cliques(set(), set(matrix.keys()), set(), lambda x: matrix[x]),
-        key=lambda c: len(c),
+        key=len,
     )
 
     return ",".join(sorted(largest))

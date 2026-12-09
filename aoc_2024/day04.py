@@ -3,29 +3,32 @@ from pathlib import Path
 input = Path(__file__).parent / "input.txt"
 
 
-point = tuple[int, int]
+type Point = tuple[int, int]
 
 
-def manhattan_distance(a: point, b: point) -> int:
+def manhattan_distance(a: Point, b: Point) -> int:
     return abs(a[0] - b[0]) + abs(a[1] - b[1])
 
 
-def man_slope(a: point, b: point) -> float:
+def man_slope(a: Point, b: Point) -> float:
     if a[1] == b[1]:
         return float("inf")
     return abs(a[0] - b[0]) / abs(a[1] - b[1])
 
 
-def word(grid: list[str], x: point, s: point, slope: point):
+def word(grid: list[str], x: Point, s: Point, slope: Point) -> str:
     word = []
-    while x != s:
-        word.append(grid[x[0]][x[1]])
-        x = (x[0] + slope[0], x[1] + slope[1])
-    word.append(grid[x[0]][x[1]])
+    x0, y0 = x
+    s0, s1 = s
+    while (x0, y0) != (s0, s1):
+        word.append(grid[x0][y0])
+        x0 += slope[0]
+        y0 += slope[1]
+    word.append(grid[s0][s1])
     return "".join(word)
 
 
-def unit_vector(a: point, b: point) -> point | None:
+def unit_vector(a: Point, b: Point) -> Point | None:
     x1, y1 = a
     x2, y2 = b
     x_diff = x2 - x1
@@ -40,8 +43,8 @@ def unit_vector(a: point, b: point) -> point | None:
 
 
 def part_1() -> int:
-    x_positions = set()
-    s_positions = set()
+    x_positions: set[Point] = set()
+    s_positions: set[Point] = set()
     grid = input.read_text().splitlines()
     for i, line in enumerate(grid):
         for j, char in enumerate(line):
@@ -65,7 +68,7 @@ def part_1() -> int:
 
 
 def part_2() -> int:
-    a_positions = set()
+    a_positions: set[Point] = set()
     grid = input.read_text().splitlines()
     for i, line in enumerate(grid):
         if i == 0 or i == len(grid) - 1:

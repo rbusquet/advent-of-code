@@ -49,10 +49,7 @@ def parse(string: str) -> list[sensor]:
 def is_free(point: tuple[int, int], sensors: list[sensor]) -> bool:
     """Returns True if point is outside the exclusion range of
     every sensor in sensors"""
-    for sensor in sensors:
-        if sensor.in_exclusion_range(point):
-            return False
-    return True
+    return all(not sensor.in_exclusion_range(point) for sensor in sensors)
 
 
 def main(args: Arguments) -> int:

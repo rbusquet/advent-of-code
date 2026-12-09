@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import deque
 from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import TextIO
@@ -60,9 +61,9 @@ class Range:
         return Range(start, length)
 
 
-def parse_ranges(file: TextIO) -> list[Range]:
+def parse_ranges(file: TextIO) -> deque[Range]:
     seeds = [int(seed) for seed in next(file).strip().split(":")[1].strip().split()]
-    return [Range(*range) for range in zip(seeds[::2], seeds[1::2])]
+    return deque([Range(*range) for range in zip(seeds[::2], seeds[1::2])])
 
 
 def strip_lines(file: TextIO) -> Iterable[str]:
@@ -76,7 +77,8 @@ def part_2(file: TextIO):
 
     for line in strip_lines(file):
         if not line:
-            for range in ranges:
+            while ranges:
+                range = ranges.popleft()
                 range.mapped = False
             continue
         if "map" in line:
@@ -85,7 +87,8 @@ def part_2(file: TextIO):
         destination, source_start, length = map(int, line.strip().split())
         source = Range(source_start, length)
 
-        for range in ranges:
+        while ranges:
+            range = ranges.popleft()
             if range.mapped:
                 continue
             intersect = range & source

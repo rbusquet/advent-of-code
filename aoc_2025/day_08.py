@@ -14,7 +14,9 @@ class Position(NamedTuple):
 
 def distance(a: Position, b: Position) -> int:
     """straight-line distance between two 3D positions"""
-    return sum((a[i] - b[i]) ** 2 for i in range(3)) ** 0.5
+    x = ((a[i] - b[i]) ** 2 for i in range(3))
+
+    return round(sum(x, 0) ** 0.5)
 
 
 def part_1() -> int:

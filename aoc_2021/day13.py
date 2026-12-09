@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import deque
 from io import StringIO
 from pathlib import Path
 from typing import NamedTuple
@@ -15,7 +16,7 @@ class Instruction(NamedTuple):
     value: int
 
 
-class Paper(list[Dot]):
+class Paper(deque[Dot]):
     def fold(self, instruction: Instruction) -> Paper:
         match instruction:
             case Instruction("x", x):
@@ -42,7 +43,8 @@ class Paper(list[Dot]):
 
     def _fold_up(self, line: int) -> Paper:
         to_remove = list[Dot]()
-        for dot in self:
+        while self:
+            dot = self.popleft()
             match dot:
                 case Dot(x, y) if y > line:
                     to_remove.append(dot)
@@ -55,7 +57,8 @@ class Paper(list[Dot]):
 
     def _fold_left(self, line: int) -> Paper:
         to_remove = list[Dot]()
-        for dot in self:
+        while self:
+            dot = self.popleft()
             match dot:
                 case Dot(x, y) if x > line:
                     to_remove.append(dot)

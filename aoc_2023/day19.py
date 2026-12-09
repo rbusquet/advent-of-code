@@ -32,7 +32,7 @@ class Rule:
         if match is None:
             raise ValueError(f"Invalid rule: {self.operation}")
         key, opcode, value = match.groups()
-        return key, opcode, int(value)
+        return str(key), str(opcode), int(value)
 
     def execute(self, item: dict[str, int]) -> str | None:
         if not self.operation:
@@ -121,7 +121,7 @@ def part_1(file: TextIO) -> int:
             break
         item = parse_item(line)
         workflow = workflows["in"]
-        while workflow is not None:
+        while workflow:
             result = workflow.execute(item)
             if result == "A":
                 accepted.append(item)
